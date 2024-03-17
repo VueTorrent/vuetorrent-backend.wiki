@@ -1,5 +1,3 @@
-# Endpoints
-
 ## Configuration
 
 Base route: `/config`
