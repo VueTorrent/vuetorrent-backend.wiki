@@ -1,3 +1,5 @@
+All endpoints are documented as sample HTTP requests in the [tests directory](https://github.com/VueTorrent/vuetorrent-backend/tree/main/tests).
+
 ## Healthcheck
 
 A healthcheck route is available to test the app's status at any time.
