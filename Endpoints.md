@@ -1,3 +1,9 @@
+## Healthcheck
+
+A healthcheck route is available to test the app's status at any time.
+
+`GET /ping` should return a 200 response with the content "pong" if the server is running.
+
 ## Configuration
 
 Base route: `/config`
