@@ -8,3 +8,6 @@ Base route: `/config`
 | GET    | /:key | Retrieve the value of a specific key                       |
 | PUT    | /:key | Update or create key-value pairs in the configuration file |
 | DELETE | /:key | Delete a pair in the configuration file                    |
+
+For the PUT endpoint, the payload should be a JSON with a single `value` attribute.
+See [tests files](https://github.com/VueTorrent/vuetorrent-backend/blob/main/tests/config.http) for sample requests.
