@@ -1,5 +1,8 @@
 All endpoints are documented as sample HTTP requests in the [tests directory](https://github.com/VueTorrent/vuetorrent-backend/tree/main/tests).
 
+> [!IMPORTANT]
+> All endpoints, except the `/ping` route requires a valid SID token from qBittorrent.
+
 ## Healthcheck
 
 A healthcheck route is available to test the app's status at any time.
