@@ -109,3 +109,8 @@ Where this won't:
 | qBittorrent URL                      | Backend URL                             |
 |--------------------------------------|-----------------------------------------|
 | http://<area>qbit.example.com        | http://<area>backend.example.com        |
+
+> [!WARNING]
+> You can disable authentication check to fix this by specifying the `DISABLE_AUTH=true` environment variable.
+> 
+> Please note that this **should not** be enabled on insecure environments as it may allow access from unknown devices.
