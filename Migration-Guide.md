@@ -6,6 +6,8 @@ To mitigate this issue, vuetorrent-backend now acts as an intermediary between q
 
 ### Simple example
 
+#### Before
+
 Let's assume 2 containers:
 - The first one for **qBittorrent** which has a VueTorrent mount.
 - The second one for **vuetorrent-backend** which only stores data.
@@ -36,6 +38,8 @@ services:
     volumes:
       - "./docker/vuetorrent-backend:/app/data"
 ```
+
+#### After
 
 The new architecture forces us to handle all requests inside the backend. To fix this issue and to provide auto-update feature inside the backend, you need to move the volume mount to the backend directly.
 
