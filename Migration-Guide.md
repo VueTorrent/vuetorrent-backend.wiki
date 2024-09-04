@@ -55,6 +55,7 @@ services:
       - "./docker/config:/config"
       - "./docker/downloads:/downloads"
       # - "./vuetorrent:/vuetorrent"    # This mount can be removed safely
+    # qBittorrent don't need to be accessed from the outside anymore
     # ports:
     #   - "8080:8080"
     environment:
