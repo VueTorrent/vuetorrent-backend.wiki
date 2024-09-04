@@ -55,8 +55,8 @@ services:
       - "./docker/config:/config"
       - "./docker/downloads:/downloads"
       # - "./vuetorrent:/vuetorrent"    # This mount can be removed safely
-    ports:
-      - "8080:8080"
+    # ports:
+    #   - "8080:8080"
     environment:
       - WEBUI_PORT=8080
 
