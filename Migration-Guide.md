@@ -41,7 +41,7 @@ services:
 
 #### After
 
-The new architecture forces us to handle all requests inside the backend. To fix this issue and to provide auto-update feature inside the backend, you need to move the volume mount to the backend directly.
+The new architecture forces us to handle all requests inside the backend. To fix this issue and to provide auto-update feature inside the backend,the volume mount isn't needed anymore, as the backend manages its own installation inside the container.
 
 Some more environment variables has also been added.
 
