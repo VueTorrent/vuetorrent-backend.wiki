@@ -22,10 +22,12 @@ services:
       - "./docker/config:/config"
       - "./docker/downloads:/downloads"
       - "./vuetorrent:/vuetorrent"
-    ports:
-      - "8080:8080"
     environment:
       - WEBUI_PORT=8080
+    ports:
+      - "8080:8080"
+      - "6881:6881"
+      - "6881:6881/udp"
 
   vt-backend:
     image: ghcr.io/vuetorrent/vuetorrent-backend:latest
@@ -49,37 +51,43 @@ Some more environment variables has also been added.
 services:
   qbit:
     container_name: qbit
-    image: linuxserver/qbittorrent:latest
+    image: lscr.io/linuxserver/qbittorrent:latest
     restart: unless-stopped
     volumes:
       - "./docker/config:/config"
       - "./docker/downloads:/downloads"
       # - "./vuetorrent:/vuetorrent"    # This mount can be removed safely
-    # qBittorrent don't need to be accessed from the outside anymore
-    # ports:
-    #   - "8080:8080"
     environment:
       - WEBUI_PORT=8080
+    ports:
+      # qBittorrent don't need to be accessed from the outside anymore
+      # only port-forwarded ports can be kept
+      # - "8080:8080"
+      - "6881:6881"
+      - "6881:6881/udp"
 
   vt-backend:
     image: ghcr.io/vuetorrent/vuetorrent-backend:latest
     container_name: vuetorrent-backend
     restart: unless-stopped
-    ports:
-      - "3000:3000"
     environment:
       # This controls the location of VueTorrent's synced configuration
       # MUST match the 1st volume mount (only the right part)
       - CONFIG_PATH=/config
+      # Backend port needs to match qbit one to avoid "Host header validation" issues
+      - PORT=8080
       - QBIT_BASE=http://qbit:8080
-      # This controls the location of the vuetorrent installation
-      # which will be managed by the backend
-      # MUST match the 2nd volume mount (only the right part)
-      - VUETORRENT_PATH=/vuetorrent
+      # Managed VueTorrent release type
+      # Either "stable" for latest or "dev" for nightly
+      - RELEASE_TYPE=stable
+      # Only enable if using self-signed certificates for qBittorrent's API
+      # - USE_INSECURE_SSL=true
+    ports:
+      # Every WebUI requests will now go through the backend
+      - "8080:8080"
     volumes:
-      # This volume mount has changed from /app/data to ${CONFIG_PATH}
+      # This volume mount has changed from "/app/data" to the CONFIG_PATH environment variable
       - "./docker/vuetorrent-backend:/config"
-      - "./vuetorrent:/vuetorrent"
 ```
 
 > [!TIP]
