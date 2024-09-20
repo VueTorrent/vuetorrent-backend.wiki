@@ -5,7 +5,9 @@ To start using the backend, you can look at the provided [docker-compose.yml fil
 Once it's done, head to your VueTorrent's settings page and fill in the address where the backend is accessible.
 
 > [!NOTE]
-> Since 2.X, VueTorrent is now able to automatically detect the backend if installed properly. If so, you can skip the configuration step.
+> Since 2.X, VueTorrent is now able to automatically detect the backend if installed properly.
+> If so, you can clear the "Backend URL Override" value if you're migrating from a previous version.
+> If you are a newcomer, you're good to go!
 
 ## Docker
 
