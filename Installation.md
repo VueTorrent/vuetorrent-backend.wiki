@@ -71,24 +71,14 @@ cd vuetorrent-backend
 # Install dependencies
 npm install
 
+# Copy env template, feel free to edit it to match your setup
+cp .env.dist .env
+
 # Start the server
 npm start
 ```
 
 This will start the Node.js server on port 3000 by default.
-
-## Examples
-
-> [!WARNING]
-> The following example is deprecated since 2.X, after this version VueTorrent can automatically detect the backend if installed properly, so additional configuration is not needed.
-
-Given the following configuration:
-- Provided `docker-compose.yml` file
-- Container running on a server with IP `192.168.1.99` and port 8081
-
-You will need to
-- Add this address in VueTorrent: `http://192.168.1.99:8081/`
-- Ping check is accessible at: `http://192.168.1.99:8081/ping`
 
 ## Healthcheck
 
