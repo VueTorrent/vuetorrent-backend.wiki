@@ -1,8 +1,10 @@
 # Quickstart
 
-To start using the backend, you can look at the provided [docker-compose.yml file](https://github.com/VueTorrent/vuetorrent-backend/blob/main/docker-compose.yml) and merge it into your existing qBittorrent docker configuration.
+To start using the backend, you can look at the provided docker-compose.yml file and merge it into your existing qBittorrent docker configuration.
 
-Once it's done, head to your VueTorrent's settings page and fill in the address where the backend is accessible.
+We provide examples [with](https://github.com/VueTorrent/vuetorrent-backend/blob/main/docker-compose.gluetun.yml) and [without](https://github.com/VueTorrent/vuetorrent-backend/blob/main/docker-compose.simple.yml) gluetun (or any VPN container).
+
+Once it's done, head to your VueTorrent instance (make sure you update the URL accordingly) and the backend should be automatically detected!
 
 > [!NOTE]
 > Since 2.X, VueTorrent is now able to automatically detect the backend if installed properly.
@@ -11,20 +13,13 @@ Once it's done, head to your VueTorrent's settings page and fill in the address 
 > 
 > If you are a newcomer, you're good to go!
 
-## Docker
+## Docker (recommended)
 
 This repository provides a Docker image to use it directly.
 
 ### Using Github Container Registry
 
-Pull the image from the [GitHub Container Registry](https://github.com/VueTorrent/vuetorrent-backend/pkgs/container/vuetorrent-backend):
-
-```bash
-docker pull ghcr.io/vuetorrent/vuetorrent-backend
-docker run -e "QBIT_BASE=http://host.docker.internal:8080" --network=host -p "3000:3000" -v "./data:/app/data" ghcr.io/vuetorrent/vuetorrent-backend
-```
-
-Or from the included [`docker-compose.yml` file](https://github.com/VueTorrent/vuetorrent-backend/blob/main/docker-compose.yml):
+Pull the image from the [GitHub Container Registry](https://github.com/VueTorrent/vuetorrent-backend/pkgs/container/vuetorrent-backend) using the included `docker-compose.yml`:
 
 ```bash
 docker compose pull
@@ -34,7 +29,7 @@ docker compose up -d
 Note: To target a specific version of the image, you must edit the `docker-compose.yml` file and change the image tag.
 See [this doc](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry#pull-by-digest) for more information.
 
-### From source (docker)
+### Build docker image from source
 
 You'll have to toggle the comment of build and image attribute in `docker-compose.yml` to use the local image.
 
@@ -59,7 +54,7 @@ Or simply
 docker compose up --build -d
 ```
 
-## From source (native)
+## From source (not recommended)
 
 ```bash
 # Clone the repository
@@ -78,7 +73,7 @@ cp .env.dist .env
 npm start
 ```
 
-This will start the Node.js server on port 3000 by default.
+This will start the Node.js server on port 3000 by default, you can change settings in the `.env` file.
 
 ## Healthcheck
 
