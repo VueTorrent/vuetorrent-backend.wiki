@@ -13,6 +13,12 @@ Once it's done, head to your VueTorrent instance (make sure you update the URL a
 > 
 > If you are a newcomer, you're good to go!
 
+> [!WARNING]
+> Before installing the backend, make sure that the "Host header validation" settings is disabled in the qBittorrent settings > WebUI.
+> 
+> The default qBittorrent security policy prevents forwarding requests from different ports.
+> You will be unable to login if that's the case, even with bypass enabled.
+
 ## Docker (recommended)
 
 This repository provides a Docker image to use it directly.
