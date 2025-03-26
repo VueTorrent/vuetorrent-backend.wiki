@@ -14,7 +14,7 @@ See more about the expected format [in their docs](https://www.npmjs.com/package
 route: `/backend/config`
 
 VueTorrent's configuration is sent and synchronized automatically. All of the collected configurations are stored in `/config/data.json`.
-When using docker, it's recommended to use a mount 
+When using docker, it's recommended to mount that folder for persistent storage across container reboot.
 
 ## Healthcheck
 
