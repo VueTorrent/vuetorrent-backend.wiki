@@ -1,5 +1,7 @@
 ## Automatic updates
 
+route: `/backend/update`
+
 vuetorrent-backend manages its own copy of VueTorrent, allowing it to auto-update without interactions and interuptions. `node-scheduler` is running update check periodically.
 
 This option is disabled by default.
@@ -9,8 +11,13 @@ See more about the expected format [in their docs](https://www.npmjs.com/package
 
 ## Configuration store
 
-TOO
+route: `/backend/config`
+
+VueTorrent's configuration is sent and synchronized automatically. All of the collected configurations are stored in `/config/data.json`.
+When using docker, it's recommended to use a mount 
 
 ## Healthcheck
 
-TODO
+route: `/backend/ping`
+
+The app exposes a basic healthcheck route which returns "pong" in plain text when the server is up and running.
